@@ -1,7 +1,7 @@
 // Para Martín. Apoya la decisión de cuándo organizar un partido en La Dehesa.
 // Datos de las APIs Weather Forecast y Air Quality de Open-Meteo (CAMS para aire).
 // Las coordenadas y el uso de US AQI como desempate están pendientes de validación.
-const usarSimulada = true;
+const usarSimulada = new URLSearchParams(window.location.search).get("modo") === "simulado";
 const latitud = -33.35;
 const longitud = -70.53;
 const zona = "America/Santiago";
@@ -9,13 +9,14 @@ const minutosConsulta = 60;
 const edadMaxima = 75 * 60;
 const temperaturaLimite = 26;
 const falla = { clima: false, aire: false };
+const formateadorLocal = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: zona, dateStyle: "short", timeStyle: "short", hourCycle: "h23"
+});
 const diaSemana = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
 const campos = id => document.getElementById(id);
 
 function horaLocal(fecha = new Date()) {
-  const partes = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: zona, dateStyle: "short", timeStyle: "short", hourCycle: "h23"
-  }).format(fecha);
+  const partes = formateadorLocal.format(fecha);
   return partes.replace(" ", "T");
 }
 
@@ -50,7 +51,7 @@ function leerHoras(nombre, fecha, horas, variables) {
 
 function leerClima(opcion) {
   if (falla.clima) return null;
-  const temperatura = usarSimulada ? [[opcion.sabado ? 22 : 27]]
+  const temperatura = usarSimulada ? [[opcion.sabado ? 22 : 25]]
     : leerHoras("clima", opcion.fecha, opcion.horas, ["temperature_2m"]);
   // La precipitación de Open-Meteo se acumula en la hora anterior al sello.
   const lluvia = usarSimulada ? [[0]]
@@ -159,6 +160,8 @@ function setup() {
   campos("fechaSabado").value = fechaDisponible(dia => dia === 6, "11:00");
   const consulta = `latitude=${latitud}&longitude=${longitud}&timezone=${encodeURIComponent(zona)}&forecast_days=7`;
   if (usarSimulada) {
+    campos("modo").href = window.location.pathname;
+    campos("modo").textContent = "Volver al pronóstico en vivo";
     campos("pruebas").hidden = false;
     campos("fallaClima").onclick = () => falla.clima = !falla.clima;
     campos("fallaAire").onclick = () => falla.aire = !falla.aire;

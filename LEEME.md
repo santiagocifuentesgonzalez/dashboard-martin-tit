@@ -3,8 +3,9 @@
 Abre la carpeta en VS Code. En su terminal ejecuta `python3 -m http.server 8000`
 y abre http://localhost:8000 en el navegador. p5.js se carga desde un CDN.
 
-La primera versión arranca con datos simulados. En `sketch.js`, cambia
-`usarSimulada` a `false` para consultar Open-Meteo. Ambos modos usan las mismas
+La pantalla abre en modo real. Usa **Probar con datos simulados** (o agrega
+`?modo=simulado` a la dirección) para cambiar la única variable de modo,
+`usarSimulada`. Ambos modos usan las mismas
 reglas de comparación. Los dos botones del modo simulado permiten cortar una
 fuente a la vez. En modo real se consulta al abrir y cada 60 minutos. Una
 respuesta recibida hace más de 75 minutos se considera antigua.
