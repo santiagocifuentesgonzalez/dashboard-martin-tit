@@ -1,9 +1,9 @@
 // Para Martín. Apoya la decisión de cuándo organizar un partido en La Dehesa.
 // Datos de las APIs Weather Forecast y Air Quality de Open-Meteo (CAMS para aire).
-// Las coordenadas y el uso de US AQI como desempate están pendientes de validación.
+// Punto de consulta: cancha del Complejo Puente Nuevo.
 const usarSimulada = new URLSearchParams(window.location.search).get("modo") === "simulado";
-const latitud = -33.35;
-const longitud = -70.53;
+const latitud = -33.36382;
+const longitud = -70.51045;
 const zona = "America/Santiago";
 const minutosConsulta = 60;
 const edadMaxima = 75 * 60;
