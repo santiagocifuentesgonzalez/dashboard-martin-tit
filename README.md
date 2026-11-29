@@ -4,7 +4,7 @@ Dashboard en p5.js para comparar horarios de fútbol en el Complejo Puente Nuevo
 
 ## Cómo abrir el dashboard
 
-Descarga el código y, desde la carpeta del proyecto, ejecuta `python3 -m http.server 8000`. Abre http://localhost:8000. El modo en vivo consulta Open-Meteo. El enlace **Probar con datos simulados** permite provocar por separado una falla del clima y otra del aire.
+En el [editor de p5.js](https://editor.p5js.org/), reemplaza el contenido de `index.html` y `sketch.js` con los archivos de este repositorio. Crea `fuentes.js`, pega su contenido y pulsa **Run**. El modo en vivo consulta Open-Meteo. El enlace **Probar con datos simulados** permite provocar por separado una falla del clima y otra del aire.
 
 ## Equipo y reparto registrado en la ficha
 
